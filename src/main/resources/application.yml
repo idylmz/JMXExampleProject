@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+    jmx:
+      exposure:
+        include: "*"
+  endpoint:
+    metrics:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  jmx:
+    enabled: true
+    domain: com.example.demo
+
+spring:
+  docker:
+    compose:
+      enabled: false
